@@ -37,7 +37,7 @@ class SubmissionController @Inject()(idGenerator: IdGenerator, cc: ControllerCom
 
     businessNameExists.flatMap { value =>
       if (value != null) {
-        Future.successful(BadRequest("Business name already exists in the database"))
+        Future.successful(BadRequest("A business with that name is already registered"))
       } else {
         repo.create(data).flatMap {
           case true => Future.successful(Ok)
@@ -76,4 +76,9 @@ class SubmissionController @Inject()(idGenerator: IdGenerator, cc: ControllerCom
       case true => Ok
       case false => NotFound
     }
+  }
+
+  def dropData: Action[AnyContent] = Action {
+    repo.drop
+    Ok("done")
   }

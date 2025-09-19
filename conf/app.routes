@@ -5,3 +5,4 @@ POST        /submitData     controllers.SubmissionController.submitBusinessData
 GET         /readData       controllers.SubmissionController.readBusinessData
 PUT         /updateData     controllers.SubmissionController.updateBusinessData()
 DELETE      /deleteData     controllers.SubmissionController.deleteBusinessData()
+GET         /dropData       controllers.SubmissionController.dropData

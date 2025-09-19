@@ -6,7 +6,9 @@
 package Repository
 
 import models.BusinessData
-import org.mongodb.scala.{FindObservable, SingleObservable}
+import org.mongodb.scala.bson.BsonDocument
+import org.mongodb.scala.model.Filters
+import org.mongodb.scala.{Document, FindObservable, SingleObservable, SingleObservableFuture}
 import org.mongodb.scala.result.{DeleteResult, InsertOneResult}
 import uk.gov.hmrc.mongo.MongoComponent
 import uk.gov.hmrc.mongo.play.json.PlayMongoRepository
@@ -51,4 +53,11 @@ class mongoRepository @Inject()(
       _.getDeletedCount > 0
     )
   }
+
+  def drop = {
+    collection.drop().toFuture()
+  }
+
+
+
 }
